@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Planes de Arrakis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arrakis">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#b02a8f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐱</text></svg>">
+<style>
+:root{--bg:#fbf4f7;--card:#fff;--text:#2b1230;--muted:#7a6380;--line:#ead9ee;--yes:#2e9a62;--no:#c0283c}
+@media (prefers-color-scheme:dark){:root{--bg:#1a0b20;--card:#2a1431;--text:#f6e8f8;--muted:#b79cbf;--line:#43224c;--yes:#5fd096;--no:#ff7a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding:0 14px 40px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+header{margin:0 -14px 14px;padding:calc(22px + env(safe-area-inset-top)) 18px 22px;background:linear-gradient(135deg,#e5384f,#b02a8f 55%,#6a2fc4);color:#fff;border-radius:0 0 24px 24px;position:relative;overflow:hidden}
+header .cat{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));font-size:38px}
+header .dunes{position:absolute;left:0;right:0;bottom:0;height:34px;opacity:.22}
+h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.92;font-size:14px;max-width:80%}
+details{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px;display:flex;align-items:center;gap:10px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary .n{color:var(--c);flex:1}
+summary .b{font-size:12px;font-weight:600;color:var(--muted)}
+summary .ar{transition:transform .2s;color:var(--muted)}
+details[open] summary .ar{transform:rotate(90deg)}
+.body{padding:0 14px 14px}
+.dv{margin-bottom:12px}.dq{font-weight:700;margin-bottom:8px}
+.plan{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+.plan.done{border-color:var(--yes);border-width:2px}
+.top{display:flex;justify-content:space-between;gap:8px}
+.t{font-weight:700}.p{color:var(--muted);font-size:14px}
+.votes{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.st{font-size:13px;font-weight:600;margin-top:10px;padding:8px 10px;border-radius:10px}
+.st.wait{background:rgba(176,42,143,.12);color:var(--muted)}
+.st.diff{background:rgba(229,56,79,.13);color:var(--no)}
+.st.ok{background:rgba(46,154,98,.16);color:var(--yes);font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:8px 0 12px;font-size:14px}
+.form{border-top:1px dashed var(--line);padding-top:12px}
+.form h4{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1;min-width:0}
+input{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+button{font:inherit;border:0;border-radius:12px;padding:11px 14px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#e5384f,#6a2fc4);font-weight:600;width:100%}
+.vb{background:var(--card);color:var(--text);border:1.5px solid var(--line);width:auto;padding:9px 14px}
+.vb.big{flex:1;padding:13px;font-size:17px;font-weight:700}
+.vb.on.y{background:var(--yes);border-color:var(--yes);color:#fff}
+.vb.on.n{background:var(--no);border-color:var(--no);color:#fff}
+.del{background:none;color:var(--muted);width:auto;padding:0 4px;font-size:18px}
+#msg{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 12px}
+#setup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:16px}
+#setup h2{margin:0 0 6px;font-size:18px}#setup p{margin:0 0 12px;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+#who{text-align:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+#who a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<div class="cat">🐱</div>
+<h1>Planes de Arrakis</h1>
+<p>Que la especia fluya y los planes también. Elijan día, hora y voten juntos.</p>
+<svg class="dunes" viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M0 34 L0 22 Q60 4 130 20 T260 18 T400 12 L400 34 Z" fill="#fff"/></svg>
+</header>
+<div id="msg"></div>
+<section id="setup" style="display:none">
+<h2>Entrar a la sala 🐾</h2>
+<p>Pongan el mismo código de sala los dos (inventen uno que solo ustedes sepan) y cada uno su nombre.</p>
+<div class="row"><input id="roomIn" placeholder="Código de sala (ej: gatos-dune-2026)" autocapitalize="none" autocomplete="off"></div>
+<div class="row"><input id="nameIn" placeholder="Tu nombre" autocomplete="off"></div>
+<button id="enterBtn">Entrar</button>
+</section>
+<div id="who"></div>
+<main id="list"></main>
+<footer>🐾 El plan debe fluir 🐾</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ============ PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE ============ */
+var firebaseConfig = {
+  apiKey: "PEGAR_AQUI",
+  authDomain: "PEGAR_AQUI",
+  projectId: "PEGAR_AQUI",
+  storageBucket: "PEGAR_AQUI",
+  messagingSenderId: "PEGAR_AQUI",
+  appId: "PEGAR_AQUI"
+};
+/* ================================================================ */
+(function(){
+var DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+var CATS=["😺","😸","😻","😽","🐈","😼","🐈‍⬛"];
+var COLORS=["#e5384f","#d4304f","#c32a6a","#b02a8f","#9a2fa8","#832fbb","#6a2fc4"];
+var listEl=document.getElementById("list"),msg=document.getElementById("msg"),setup=document.getElementById("setup"),whoEl=document.getElementById("who");
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+
+if(firebaseConfig.apiKey==="PEGAR_AQUI"){msg.textContent="Falta pegar la configuración de Firebase en el archivo index.html";return}
+firebase.initializeApp(firebaseConfig);
+var fs=firebase.firestore();
+
+var uid=ls("uid");if(!uid){uid="u"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);ls("uid",uid)}
+var room=ls("room"),name=ls("name");
+var plans=[],votes=[],dvotes=[],base=null,openDays={},dayBoxes=[];
+
+document.getElementById("enterBtn").onclick=function(){
+ var r=document.getElementById("roomIn").value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,"-"),n=document.getElementById("nameIn").value.trim();
+ if(!r||!n){msg.textContent="Falta el código de sala y tu nombre";return}
+ ls("room",r);ls("name",n);room=r;name=n;start();
+};
+
+function others(arr,keyf){return arr.filter(function(x){return x.uid!==uid&&keyf(x)})}
+function partnerName(list){return list.length&&list[0].name?list[0].name:"tu pareja"}
+
+function build(){
+ listEl.textContent="";dayBoxes=[];
+ DAYS.forEach(function(dn,i){
+  var d=document.createElement("details");d.style.setProperty("--c",COLORS[i]);
+  d.addEventListener("toggle",function(){openDays[i]=d.open});
+  var s=document.createElement("summary");
+  s.appendChild(el("span",null,CATS[i]));s.appendChild(el("span","n",dn));
+  var badge=el("span","b","");s.appendChild(badge);s.appendChild(el("span","ar","›"));d.appendChild(s);
+  var body=el("div","body"),dv=el("div","dv"),pl=el("div");body.appendChild(dv);body.appendChild(pl);
+  var f=el("div","form");f.appendChild(el("h4",null,"Proponer algo para el "+dn.toLowerCase()));
+  var r1=el("div","row"),time=el("input");time.type="time";time.value="20:00";
+  var place=el("input");place.placeholder="Lugar";r1.appendChild(time);r1.appendChild(place);
+  var r2=el("div","row"),note=el("input");note.placeholder="Qué haremos (ej: peli de Dune 🏜️)";r2.appendChild(note);
+  var btn=el("button",null,"Proponer 🐾");
+  btn.onclick=function(){
+   if(!place.value.trim()){place.focus();return}
+   base.collection("plans").add({day:i,time:time.value,place:place.value.trim(),note:note.value.trim(),by:name})
+    .then(function(){place.value="";note.value=""}).catch(function(){msg.textContent="No se pudo guardar el plan"});
+  };
+  f.appendChild(r1);f.appendChild(r2);f.appendChild(btn);body.appendChild(f);d.appendChild(body);
+  listEl.appendChild(d);dayBoxes.push({d:d,dv:dv,pl:pl,f:f,badge:badge});
+ });
+}
+function dayVote(i,v){var ref=base.collection("dayvotes").doc(i+"_"+uid);(v?ref.set({day:i,uid:uid,name:name,v:v}):ref.delete()).catch(function(){msg.textContent="No se pudo guardar el voto"})}
+function planVote(pid,v){var ref=base.collection("votes").doc(pid+"_"+uid);(v?ref.set({plan:pid,uid:uid,name:name,v:v}):ref.delete()).catch(function(){msg.textContent="No se pudo guardar el voto"})}
+
+function status(mine,oth,who,what){
+ var o=oth.length?oth[0].v:null;
+ if(mine==="yes"&&o==="yes")return["st ok","✅ ¡Confirmado! Los dos dijeron que sí. Está escrito ✨"];
+ if(mine==="no"&&o==="no")return["st diff","❌ Los dos dijeron que no: "+what];
+ if(mine&&o&&mine!==o)return["st diff","🙀 Sin acuerdo: uno dijo sí y el otro no. Sigue en veremos, pueden cambiar su voto"];
+ if(mine&&!o)return["st wait","⏳ Esperando la respuesta de "+who+"…"];
+ if(!mine&&o)return["st wait","👀 "+who+" ya votó, falta tu voto"];
+ return["st wait","🐾 Nadie ha votado todavía"];
+}
+function render(){
+ dayBoxes.forEach(function(b,i){
+  var dmine=null,doth=[];dvotes.forEach(function(v){if(v.day!==i)return;if(v.uid===uid)dmine=v.v;else doth.push(v)});
+  var who=partnerName(doth),ok=dmine==="yes"&&doth.length&&doth[0].v==="yes";
+  b.dv.textContent="";
+  b.dv.appendChild(el("div","dq","¿Salimos el "+DAYS[i].toLowerCase()+"? 🐾"));
+  var dr=el("div","votes");
+  [["y","✓ Sí","yes"],["n","✗ No","no"]].forEach(function(x){var bt=el("button","vb big "+x[0]+(dmine===x[2]?" on":""),x[1]);bt.onclick=function(){dayVote(i,dmine===x[2]?null:x[2])};dr.appendChild(bt)});
+  b.dv.appendChild(dr);
+  var st=status(dmine,doth,who,"día libre 😴");
+  b.dv.appendChild(el("div",st[0],st[0]==="st ok"?"✅ ¡Día confirmado! Ahora elijan hora y lugar":st[1]));
+  b.f.style.display=ok?"":"none";
+  var ps=plans.filter(function(p){return p.day===i}).sort(function(a,c){return (a.time||"").localeCompare(c.time||"")});
+  b.pl.textContent="";var conf=0;
+  if(ok&&!ps.length)b.pl.appendChild(el("div","empty","Nada aún en estas dunas 🏜️"));
+  if(ok||ps.length)ps.forEach(function(p){
+   var card=el("div","plan"),top=el("div","top"),l=el("div");
+   l.appendChild(el("div","t",(p.time||"")+" · "+(p.place||"Por definir")));
+   if(p.note)l.appendChild(el("div","p",p.note));
+   top.appendChild(l);
+   var del=el("button","del","×");del.setAttribute("aria-label","Borrar");
+   del.onclick=function(){if(confirm("¿Borrar este plan?"))base.collection("plans").doc(p.id).delete().catch(function(){})};
+   top.appendChild(del);card.appendChild(top);
+   var mine=null,oth=[];votes.forEach(function(v){if(v.plan!==p.id)return;if(v.uid===uid)mine=v.v;else oth.push(v)});
+   var row=el("div","votes");
+   [["y","✓ Sí, voy","yes"],["n","✗ No puedo","no"]].forEach(function(x){var bt=el("button","vb "+x[0]+(mine===x[2]?" on":""),x[1]);bt.onclick=function(){planVote(p.id,mine===x[2]?null:x[2])};row.appendChild(bt)});
+   card.appendChild(row);
+   var ps2=status(mine,oth,partnerName(oth.length?oth:doth),"plan descartado");
+   if(ps2[0]==="st ok"){conf++;card.classList.add("done")}
+   card.appendChild(el("div",ps2[0],ps2[1]));
+   b.pl.appendChild(card)});
+  b.badge.textContent=(ok?"✅ ":(dmine||doth.length)?"⏳ ":"")+(ps.length?(ps.length+(ps.length>1?" planes":" plan")+(conf?" · "+conf+" ✨":"")):"");
+  if(openDays[i])b.d.open=true;
+ });
+}
+function start(){
+ setup.style.display="none";msg.textContent="Conectando…";
+ base=fs.collection("rooms").doc(room);
+ whoEl.textContent="";whoEl.appendChild(document.createTextNode("Sala: "+room+" · Eres "+name+" · "));
+ var a=el("a",null,"cambiar");a.href="#";a.onclick=function(e){e.preventDefault();ls("room",null);ls("name",null);location.reload()};whoEl.appendChild(a);
+ build();render();
+ var err=function(){msg.textContent="No se pudo conectar. Revisa las reglas de Firestore y tu conexión"};
+ base.collection("plans").onSnapshot(function(s){msg.textContent="";plans=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});render()},err);
+ base.collection("votes").onSnapshot(function(s){votes=s.docs.map(function(d){return d.data()});render()},err);
+ base.collection("dayvotes").onSnapshot(function(s){dvotes=s.docs.map(function(d){return d.data()});render()},err);
+}
+if(room&&name)start();else{setup.style.display="block"}
+})();
+</script>
+</body>
+</html>
