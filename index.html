@@ -80,12 +80,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
 <script>
 /* ============ PEGA AQUÍ TU CONFIGURACIÓN DE FIREBASE ============ */
 var firebaseConfig = {
-  apiKey: "PEGAR_AQUI",
-  authDomain: "PEGAR_AQUI",
-  projectId: "PEGAR_AQUI",
-  storageBucket: "PEGAR_AQUI",
-  messagingSenderId: "PEGAR_AQUI",
-  appId: "PEGAR_AQUI"
+  apiKey: "AIzaSyB2piEzDY81mrBGa4zvexvUct1Zllo7UwA",
+  authDomain: "planes-arrakis.firebaseapp.com",
+  projectId: "planes-arrakis",
+  storageBucket: "planes-arrakis.firebasestorage.app",
+  messagingSenderId: "210602037075",
+  appId: "1:210602037075:web:e0ebc887df661fa02c1ba6"
 };
 /* ================================================================ */
 (function(){
@@ -96,7 +96,7 @@ var listEl=document.getElementById("list"),msg=document.getElementById("msg"),se
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 
-if(firebaseConfig.apiKey==="PEGAR_AQUI"){msg.textContent="Falta pegar la configuración de Firebase en el archivo index.html";return}
+if(firebaseConfig.apiKey==="PEGAR_AQUI"){ /* aviso si falta la configuración */msg.textContent="Falta pegar la configuración de Firebase en el archivo index.html";return}
 firebase.initializeApp(firebaseConfig);
 var fs=firebase.firestore();
 
